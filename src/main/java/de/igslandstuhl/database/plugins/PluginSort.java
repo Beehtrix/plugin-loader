@@ -38,7 +38,9 @@ public class PluginSort {
         visited.add(id);
         sorted.add(plugin);
     }
-    public static List<PreLoadedPlugin> sortPlugins(List<PreLoadedPlugin> plugins) {
+    public static List<PreLoadedPlugin> sortPlugins(List<PreLoadedPlugin> plugins, List<PreLoadedPlugin> preloadedPlugins) {
+        plugins = new ArrayList<>(plugins); // copy to avoid modifying the original list
+        plugins.addAll(preloadedPlugins); // add preloaded plugins to the list to avoid issues with dependencies not being loaded yet
         Map<String, PreLoadedPlugin> map = new HashMap<>();
         for (PreLoadedPlugin m : plugins) {
             map.put(m.description().id(), m);
@@ -51,6 +53,8 @@ public class PluginSort {
         for (PreLoadedPlugin m : plugins) {
             visit(m, map, sorted, visited, visiting);
         }
+
+        sorted.removeAll(preloadedPlugins); // remove preloaded plugins from the sorted list to avoid loading them again
 
         return sorted;
     }

@@ -1,12 +1,11 @@
 plugins {
     java
-    id("maven-publish")
     id("com.vanniktech.maven.publish") version "0.37.0"
 }
 
 group = "io.github.learn-monitor"
 
-version = "v1.0.5"
+version = "v1.0.6"
 
 repositories {
     mavenCentral()
@@ -44,29 +43,6 @@ tasks.jar {
 java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(17)) // or another version you prefer
-    }
-}
-
-publishing {
-    publications {
-        create<MavenPublication>("mavenJava") {
-            from(components["java"])
-
-            groupId = "de.igs-landstuhl"
-            artifactId = "plugin-loader"
-            version = project.version.toString()
-        }
-    }
-
-    repositories {
-        maven {
-            name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/Learn-Monitor/plugin-loader/")
-            credentials {
-                username = System.getenv("GITHUB_ACTOR")
-                password = System.getenv("GITHUB_TOKEN")
-            }
-        }
     }
 }
 

@@ -150,7 +150,7 @@ public class PluginLoader extends BuiltinPlugin {
             }
         }
 
-        PluginSort.sortPlugins(plugins).forEach((p) -> pluginInfos.add(p));
+        PluginSort.sortPlugins(plugins, pluginInfos).forEach((p) -> pluginInfos.add(p));
     }
     public void preloadBuiltinPlugins() {
         LOGGER.info("Preloading built-in plugins...");
