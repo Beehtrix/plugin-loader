@@ -23,6 +23,7 @@ import de.igslandstuhl.database.plugins.config.PluginConfig;
 import de.igslandstuhl.database.plugins.meta.PluginLoaderConfig;
 
 public class PluginLoader extends BuiltinPlugin {
+    public static final int API_VERSION = 1;
     public static final Logger LOGGER = LoggerFactory.getLogger(PluginLoader.class);
     private final List<PreLoadedPlugin> pluginInfos = new ArrayList<>();
     public List<PreLoadedPlugin> getPluginInfos() {
@@ -71,6 +72,8 @@ public class PluginLoader extends BuiltinPlugin {
                 LOGGER.error("No plugin.yml found in {}", jarFile.getName());
                 throw new FileNotFoundException("No plugin.yml found");
             }
+
+            PluginYamlValidator.verifyApiVersion(yaml, jarFile.getName());
 
             String mainClassName = (String) yaml.get("main");
             String id = (String) yaml.get("id");
@@ -216,6 +219,7 @@ public class PluginLoader extends BuiltinPlugin {
         preloadBuiltinPlugins();
         preloadAllPlugins(new File(pluginDir));
     }
+
     public void registerPlugins() {
         LOGGER.info("Registering plugins from directory \"{}\"...", config.pluginDir.getValue());
         loadAllPreloadedPlugins();
