@@ -5,7 +5,7 @@ plugins {
 
 group = "io.github.learn-monitor"
 
-version = "v1.0.6"
+version = "v1.0.7"
 
 repositories {
     mavenCentral()
