@@ -6,7 +6,7 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
-public class PluginLoaderTest {
+public class PluginYamlValidatorTest {
     @Test
     void verifyApiVersion_acceptsMatchingIntegerVersion() {
         Map<String, Object> yaml = Map.of("apiVersion", 1);
