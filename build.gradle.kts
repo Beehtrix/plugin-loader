@@ -27,7 +27,7 @@ dependencies {
     compileOnly("org.slf4j:slf4j-api:2.0.13")
 
     // Main project (only used for registry, might be replaced with a separate API module in the future)
-    compileOnly("igs-landstuhl:student-database:v2.0.0-SNAPSHOT-2")
+    compileOnly("igs-landstuhl:student-database:v2.0.0")
 
     testImplementation("org.junit.jupiter:junit-jupiter:5.13.4") // using JUnit 5 (latest)
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
